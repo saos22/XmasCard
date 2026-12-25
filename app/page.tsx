@@ -1,61 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 type Photo = { id: string; src: string; name: string };
 
 const snowflakes = ["✦", "·", "❄", "·", "✧", "·", "❄", "✦", "·", "❄", "·", "✧"];
 
-function playNote(audio: AudioContext, frequency: number, start: number, duration: number) {
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(0.09, start + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  oscillator.connect(gain).connect(audio.destination);
-  oscillator.start(start);
-  oscillator.stop(start + duration + 0.04);
-}
-
 export default function Home() {
   const [opened, setOpened] = useState(false);
-  const [musicOn, setMusicOn] = useState(false);
   const [catMood, setCatMood] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [wish, setWish] = useState("");
-  const audioRef = useRef<AudioContext | null>(null);
-  const musicTimerRef = useRef<number | null>(null);
-
-  useEffect(() => () => {
-    if (musicTimerRef.current) window.clearInterval(musicTimerRef.current);
-    void audioRef.current?.close();
-  }, []);
-
-  const toggleMusic = () => {
-    if (musicOn) {
-      if (musicTimerRef.current) window.clearInterval(musicTimerRef.current);
-      musicTimerRef.current = null;
-      setMusicOn(false);
-      return;
-    }
-    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const audio = audioRef.current ?? new AudioContextClass();
-    audioRef.current = audio;
-    void audio.resume();
-    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
-    const playPhrase = () => {
-      const now = audio.currentTime;
-      melody.forEach((note, index) => playNote(audio, note, now + index * 0.24, 0.42));
-      playNote(audio, 261.63, now, 1.7);
-      playNote(audio, 329.63, now + 0.72, 1.3);
-    };
-    playPhrase();
-    musicTimerRef.current = window.setInterval(playPhrase, 1950);
-    setMusicOn(true);
-  };
 
   const addPhotos = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []).filter((file) => file.type.startsWith("image/")).slice(0, 12);
@@ -82,9 +37,9 @@ export default function Home() {
         </section>
       ) : (
         <section className="inside" aria-label="Christmas greeting card">
-          <header className="topbar"><span className="brand-mark">✦ <span>THE WALNUT POST</span></span><button className={`music-button ${musicOn ? "playing" : ""}`} onClick={toggleMusic} type="button" aria-pressed={musicOn}><span className="music-icon">{musicOn ? "❚❚" : "♫"}</span> {musicOn ? "music playing" : "play a little music"}</button></header>
+          <header className="topbar"><span className="brand-mark">✦ <span>THE WALNUT POST</span></span><a className="music-button" href="https://www.youtube.com/watch?v=HfH_rfEe-F0" target="_blank" rel="noreferrer"><span className="music-icon">♫</span> play Grown-Up Christmas List</a></header>
           <div className="hero-grid">
-            <div className="hero-copy"><p className="eyebrow">Merry everything, always</p><h2>May your Christmas<br /><em>feel like home.</em></h2><p className="greeting">Alina &amp; Jon — wishing you a holiday full of soft lights, slow mornings, and the kind of laughter that keeps going after dinner.</p><div className="signature"><span>with love,</span><strong>your Christmas people</strong></div></div>
+            <div className="hero-copy"><p className="eyebrow">Merry everything, always</p><h2>May your Christmas<br /><em>feel like home.</em></h2><p className="greeting">Alina &amp; Jon, wishing you a holiday full of soft lights, slow mornings, and the kind of laughter that keeps going after dinner.</p><div className="signature"><span>cheers,</span><strong>Yiwei</strong></div></div>
             <div className={`room-scene ${catMood ? "cat-happy" : ""}`}><div className="moon" /><div className="window"><i /><i /><i /><i /></div><div className="tree"><span className="star">✦</span><i /><i /><i /><b /><b /><b /></div><div className="mantel"><span>❄</span><span>✶</span><span>❄</span></div><div className="fireplace"><span className="flame" /><span className="flame small" /><div className="fireplace-mouth" /></div><button className="walnut" onClick={() => setCatMood(!catMood)} type="button" aria-label="Pet Walnut">{catMood ? "ฅ^•ﻌ•^ฅ" : "=^•ﻌ•^="}</button><p className="scene-caption">{catMood ? "Walnut says: more treats, please." : "Walnut has claimed the coziest spot."}</p></div>
           </div>
           <div className="divider"><span>✦</span><i /><span>✦</span><i /><span>✦</span></div>
