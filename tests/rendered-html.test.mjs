@@ -13,9 +13,9 @@ test("server-renders the Christmas card", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>For Alina, Jon &amp; Walnut \| Merry Christmas<\/title>/i);
+  assert.match(html, /<title>For Alina, Jon &amp; Joey \| Merry Christmas<\/title>/i);
   assert.match(html, /For <em>Alina,<\/em>/);
-  assert.match(html, /Walnut/);
+  assert.match(html, /Joey/);
 });
 
 test("includes the requested interactive card capabilities", async () => {
@@ -25,12 +25,13 @@ test("includes the requested interactive card capabilities", async () => {
   ]);
   assert.match(page, /walnutPhotos/);
   assert.match(page, /cat-deck/);
-  assert.match(page, /Show Walnut photo/);
+  assert.match(page, /Show Joey photo/);
+  assert.match(page, /photo-lightbox/);
   assert.match(page, /autoPlay/);
   assert.match(page, /onCanPlay/);
   assert.match(page, /mute/);
   assert.match(page, /cardmusic\.mp3/);
-  assert.match(page, /Pet Walnut/);
+  assert.match(page, /Pet Joey/);
   assert.doesNotMatch(page, /Your wish for 2026/);
   assert.match(css, /prefers-reduced-motion/);
 });

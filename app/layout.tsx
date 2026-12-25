@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "For Alina, Jon & Walnut | Merry Christmas",
-  description: "A little Christmas card for Alina, Jon, and Walnut.",
+  title: "For Alina, Jon & Joey | Merry Christmas",
+  description: "A little Christmas card for Alina, Jon, and Joey.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
