@@ -15,10 +15,14 @@ export default function Home() {
   const [wish, setWish] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
+  const attemptAutoplay = () => {
     const audio = audioRef.current;
     if (!audio) return;
     void audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  };
+
+  useEffect(() => {
+    attemptAutoplay();
   }, []);
 
   const startMusic = () => {
@@ -52,7 +56,7 @@ export default function Home() {
 
   return (
     <main className={`card-page ${opened ? "is-open" : ""}`}>
-      <audio ref={audioRef} className="card-audio" src="/cardmusic.mp3" autoPlay loop preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)} aria-label="Card music" />
+      <audio ref={audioRef} className="card-audio" src="/cardmusic.mp3" autoPlay loop preload="auto" onCanPlay={attemptAutoplay} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)} aria-label="Card music" />
       <div className="snowfall" aria-hidden="true">{snowflakes.map((flake, index) => <span key={index} style={{ animationDelay: `${index * -1.4}s`, left: `${6 + index * 8}%` }}>{flake}</span>)}</div>
       {!opened ? (
         <section className="cover" aria-label="Christmas card cover">
