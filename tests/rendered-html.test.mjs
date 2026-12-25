@@ -29,6 +29,6 @@ test("includes the requested interactive card capabilities", async () => {
   assert.match(page, /mute/);
   assert.match(page, /cardmusic\.mp3/);
   assert.match(page, /Pet Walnut/);
-  assert.match(page, /Your wish for 2026/);
+  assert.doesNotMatch(page, /Your wish for 2026/);
   assert.match(css, /prefers-reduced-motion/);
 });

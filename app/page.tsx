@@ -12,7 +12,6 @@ export default function Home() {
   const [isMuted, setIsMuted] = useState(false);
   const [catMood, setCatMood] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [wish, setWish] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const attemptAutoplay = () => {
@@ -77,7 +76,6 @@ export default function Home() {
           </div>
           <div className="divider"><span>✦</span><i /><span>✦</span><i /><span>✦</span></div>
           <section className="memory-section"><div className="section-heading"><div><p className="eyebrow">A little space for your year</p><h3>Pin up a memory</h3></div><label className="upload-button">+ add photos<input type="file" accept="image/*" multiple onChange={addPhotos} /></label></div>{photos.length === 0 ? <div className="photo-empty"><div className="polaroid ghost"><span>✦</span></div><p>Upload a few favorite moments<br /><small>They stay right here on this device.</small></p><div className="polaroid ghost second"><span>❄</span></div></div> : <div className="photo-wall">{photos.map((photo) => <figure className="photo" key={photo.id}><img src={photo.src} alt={photo.name} /><figcaption>{photo.name.replace(/\.[^/.]+$/, "")}</figcaption></figure>)}<label className="photo-add">+<input type="file" accept="image/*" multiple onChange={addPhotos} aria-label="Add more photos" /></label></div>}</section>
-          <section className="wish-section"><div><p className="eyebrow">One tiny tradition</p><h3>Leave a wish for 2026</h3></div><form onSubmit={(event) => { event.preventDefault(); if (wish.trim()) setWish(wish.trim()); }}><input value={wish} onChange={(event) => setWish(event.target.value)} placeholder="Something good is coming..." aria-label="Your wish for 2026" /><button type="submit" aria-label="Save wish">↗</button></form>{wish && <p className="saved-wish">“{wish}” <span>✦</span></p>}</section>
           <footer><span>made with a little extra sparkle</span><span>DEC 25 · 2026</span><span>♥ for A + J + W</span></footer>
         </section>
       )}
