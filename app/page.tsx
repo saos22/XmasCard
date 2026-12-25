@@ -16,6 +16,7 @@ export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [catMood, setCatMood] = useState(false);
+  const [activePhoto, setActivePhoto] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const attemptAutoplay = () => {
@@ -47,6 +48,9 @@ export default function Home() {
     setIsMuted(audio.muted);
   };
 
+  const showNextPhoto = () => setActivePhoto((current) => (current + 1) % walnutPhotos.length);
+  const showPreviousPhoto = () => setActivePhoto((current) => (current - 1 + walnutPhotos.length) % walnutPhotos.length);
+
   return (
     <main className={`card-page ${opened ? "is-open" : ""}`}>
       <audio ref={audioRef} className="card-audio" src="/cardmusic.mp3" autoPlay loop preload="auto" onCanPlay={attemptAutoplay} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)} aria-label="Card music" />
@@ -69,7 +73,7 @@ export default function Home() {
             <div className={`room-scene ${catMood ? "cat-happy" : ""}`}><div className="moon" /><div className="window"><i /><i /><i /><i /></div><div className="tree"><span className="star">✦</span><i /><i /><i /><b /><b /><b /></div><div className="mantel"><span>❄</span><span>✶</span><span>❄</span></div><div className="fireplace"><span className="flame" /><span className="flame small" /><div className="fireplace-mouth" /></div><button className="walnut" onClick={() => setCatMood(!catMood)} type="button" aria-label="Pet Walnut">{catMood ? "ฅ^•ﻌ•^ฅ" : "=^•ﻌ•^="}</button><p className="scene-caption">{catMood ? "Walnut says: more treats, please." : "Walnut has claimed the coziest spot."}</p></div>
           </div>
           <div className="divider"><span>✦</span><i /><span>✦</span><i /><span>✦</span></div>
-          <section className="memory-section"><div className="section-heading"><div><p className="eyebrow">A little space for your year</p><h3>Walnut, in his element</h3></div><span className="collage-note">five tiny masterpieces</span></div><div className="cat-collage">{walnutPhotos.map((photo, index) => <figure className={`cat-photo cat-photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} /><figcaption>{photo.caption}</figcaption></figure>)}</div></section>
+          <section className="memory-section"><div className="section-heading"><div><p className="eyebrow">A little space for your year</p><h3>Walnut, in his element</h3></div><span className="collage-note">click through the album</span></div><div className="cat-deck" aria-label="Walnut photo album">{walnutPhotos.map((photo, index) => { const position = (index - activePhoto + walnutPhotos.length) % walnutPhotos.length; return <button className={`cat-card cat-card-${position}`} key={photo.src} onClick={() => setActivePhoto(index)} type="button" aria-label={`Show Walnut photo: ${photo.caption}`} aria-pressed={position === 0}><img src={photo.src} alt={photo.alt} /><span>{photo.caption}</span></button>; })}</div><div className="deck-controls"><button onClick={showPreviousPhoto} type="button">previous</button><span aria-live="polite">{activePhoto + 1} / {walnutPhotos.length}</span><button onClick={showNextPhoto} type="button">next</button></div></section>
           <footer><span>made with a little extra sparkle</span><span>DEC 25 · 2026</span><span>♥ for A + J + W</span></footer>
         </section>
       )}

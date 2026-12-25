@@ -24,7 +24,8 @@ test("includes the requested interactive card capabilities", async () => {
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
   assert.match(page, /walnutPhotos/);
-  assert.match(page, /cat-collage/);
+  assert.match(page, /cat-deck/);
+  assert.match(page, /Show Walnut photo/);
   assert.match(page, /autoPlay/);
   assert.match(page, /onCanPlay/);
   assert.match(page, /mute/);
