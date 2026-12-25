@@ -25,7 +25,7 @@ test("includes the requested interactive card capabilities", async () => {
   ]);
   assert.match(page, /type="file"/);
   assert.match(page, /Grown-Up Christmas List/);
-  assert.match(page, /youtube\.com\/embed/);
+  assert.match(page, /cardmusic\.mp3/);
   assert.match(page, /Pet Walnut/);
   assert.match(page, /Your wish for 2026/);
   assert.match(css, /prefers-reduced-motion/);
