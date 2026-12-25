@@ -81,7 +81,6 @@ export default function Home() {
           <p className="eyebrow">A little Christmas note</p>
           <div className="cover-ornament" aria-hidden="true"><span>✶</span></div>
           <h1>For <em>Alina,</em><br />Jon &amp; Walnut</h1>
-          <p className="cover-subtitle">Three names that make the season brighter.</p>
           <button className="open-button" onClick={() => { startMusic(); setOpened(true); }} type="button">Open your card <span>→</span></button>
           <p className="tiny-note">best enjoyed with something warm to drink</p>
         </section>
