@@ -24,7 +24,8 @@ test("includes the requested interactive card capabilities", async () => {
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
   assert.match(page, /type="file"/);
-  assert.match(page, /Grown-Up Christmas List/);
+  assert.match(page, /autoPlay/);
+  assert.match(page, /mute/);
   assert.match(page, /cardmusic\.mp3/);
   assert.match(page, /Pet Walnut/);
   assert.match(page, /Your wish for 2026/);

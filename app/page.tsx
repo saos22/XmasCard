@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Photo = { id: string; src: string; name: string };
 
@@ -8,10 +8,37 @@ const snowflakes = ["✦", "·", "❄", "·", "✧", "·", "❄", "✦", "·", "
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
-  const [musicOpen, setMusicOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [catMood, setCatMood] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [wish, setWish] = useState("");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    void audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  }, []);
+
+  const startMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = false;
+    setIsMuted(false);
+    void audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      startMusic();
+      return;
+    }
+    audio.muted = !audio.muted;
+    setIsMuted(audio.muted);
+  };
 
   const addPhotos = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []).filter((file) => file.type.startsWith("image/")).slice(0, 12);
@@ -25,6 +52,7 @@ export default function Home() {
 
   return (
     <main className={`card-page ${opened ? "is-open" : ""}`}>
+      <audio ref={audioRef} className="card-audio" src="/cardmusic.mp3" autoPlay loop preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)} aria-label="Card music" />
       <div className="snowfall" aria-hidden="true">{snowflakes.map((flake, index) => <span key={index} style={{ animationDelay: `${index * -1.4}s`, left: `${6 + index * 8}%` }}>{flake}</span>)}</div>
       {!opened ? (
         <section className="cover" aria-label="Christmas card cover">
@@ -33,13 +61,12 @@ export default function Home() {
           <div className="cover-ornament" aria-hidden="true"><span>✶</span></div>
           <h1>For <em>Alina,</em><br />Jon &amp; Walnut</h1>
           <p className="cover-subtitle">Three names that make the season brighter.</p>
-          <button className="open-button" onClick={() => setOpened(true)} type="button">Open your card <span>→</span></button>
+          <button className="open-button" onClick={() => { startMusic(); setOpened(true); }} type="button">Open your card <span>→</span></button>
           <p className="tiny-note">best enjoyed with something warm to drink</p>
         </section>
       ) : (
         <section className="inside" aria-label="Christmas greeting card">
-          <header className="topbar"><span className="brand-mark">✦ <span>THE WALNUT POST</span></span><button className={`music-button ${musicOpen ? "playing" : ""}`} onClick={() => setMusicOpen(!musicOpen)} type="button" aria-expanded={musicOpen}><span className="music-icon">{musicOpen ? "❚❚" : "♫"}</span> {musicOpen ? "hide music" : "play Grown-Up Christmas List"}</button></header>
-          {musicOpen && <div className="music-player"><audio controls preload="metadata" src="/cardmusic.mp3" aria-label="Card music" /></div>}
+          <header className="topbar"><span className="brand-mark">✦ <span>THE WALNUT POST</span></span><button className={`music-button ${isPlaying && !isMuted ? "playing" : ""}`} onClick={toggleMusic} type="button" aria-pressed={isMuted}><span className="music-icon">♫</span> {isPlaying && !isMuted ? "mute" : "unmute"}</button></header>
           <div className="hero-grid">
             <div className="hero-copy"><p className="eyebrow">Merry everything, always</p><h2>May your Christmas<br /><em>feel like home.</em></h2><p className="greeting">Alina &amp; Jon, wishing you a holiday full of soft lights, slow mornings, and the kind of laughter that keeps going after dinner.</p><div className="signature"><span>cheers,</span><strong>Yiwei</strong></div></div>
             <div className={`room-scene ${catMood ? "cat-happy" : ""}`}><div className="moon" /><div className="window"><i /><i /><i /><i /></div><div className="tree"><span className="star">✦</span><i /><i /><i /><b /><b /><b /></div><div className="mantel"><span>❄</span><span>✶</span><span>❄</span></div><div className="fireplace"><span className="flame" /><span className="flame small" /><div className="fireplace-mouth" /></div><button className="walnut" onClick={() => setCatMood(!catMood)} type="button" aria-label="Pet Walnut">{catMood ? "ฅ^•ﻌ•^ฅ" : "=^•ﻌ•^="}</button><p className="scene-caption">{catMood ? "Walnut says: more treats, please." : "Walnut has claimed the coziest spot."}</p></div>
