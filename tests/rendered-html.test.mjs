@@ -23,7 +23,8 @@ test("includes the requested interactive card capabilities", async () => {
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
-  assert.match(page, /type="file"/);
+  assert.match(page, /walnutPhotos/);
+  assert.match(page, /cat-collage/);
   assert.match(page, /autoPlay/);
   assert.match(page, /onCanPlay/);
   assert.match(page, /mute/);
